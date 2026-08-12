@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Capital Pointe Imports Ltd.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        /*NAVIGATION*/
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            background: rgba(255, 255, 255, 1.0);
+            backdrop-filter: blur(12px);
+
+            z-index: 1000;
+
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+
+            transition: 0.3s ease;
+        }
+
+        nav.scrolled {
+            height: 65px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            text-decoration: none;
+            color: #222;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: #087f8c;
+        }
+
+        .contact-btn {
+            padding: 11px 22px;
+
+            border-radius: 30px;
+
+            background: #087f8c;
+            color: white !important;
+
+            transition: 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #065d66;
+            transform: translateY(-2px);
+        }
+
+        /* MOBILE MENU*/
+
+        .menu-button {
+            display: none;
+
+            border: none;
+            background: none;
+
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /*HERO*/
+
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.72),
+                    rgba(0,0,0,0.35),
+                    rgba(0,0,0,0.10)
+                ),
+                url("null.jpeg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            width: 90%;
+            max-width: 1300px;
+
+            margin: auto;
+
+            color: white;
+
+            animation: heroFade 1.3s ease forwards;
+        }
+
+        .hero-small {
+            font-size: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+
+            opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-size: clamp(50px, 7vw, 100px);
+
+            line-height: 0.95;
+
+            max-width: 900px;
+
+            margin-bottom: 30px;
+
+            letter-spacing: -4px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            line-height: 1.6;
+
+            max-width: 650px;
+
+            color: rgba(255,255,255,0.9);
+
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-button {
+            padding: 15px 28px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+        .primary-button {
+            background: #087f8c;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #0a9aa7;
+            transform: translateY(-3px);
+        }
+
+        .secondary-button {
+            color: white;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .secondary-button:hover {
+            background: white;
+            color: #222;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+
+            bottom: 35px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: white;
+
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            opacity: 0.8;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 45px;
+
+            background: white;
+
+            margin: 10px auto 0;
+
+            animation: scrollMove 1.8s infinite;
+        }
+
+        /*GENERAL SECTIONS */
+
+        section {
+            padding: 130px 7%;
+        }
+
+        .section-container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .section-label {
+            color: #087f8c;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: clamp(40px, 5vw, 70px);
+
+            letter-spacing: -3px;
+
+            line-height: 1;
+
+            margin-bottom: 30px;
+        }
+
+        .section-description {
+            font-size: 19px;
+
+            line-height: 1.7;
+
+            color: #666;
+
+            max-width: 700px;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 55px;
+        }
+
+        .brands-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            background: #111;
+            min-height: 360px;
+        }
+
+        .brand-carousel-track {
+            display: flex;
+            width: 100%;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .brand-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 25px;
+            position: relative;
+        }
+
+        .brand-slide img {
+            max-width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+        }
+
+        .brand-slide-label {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            color: white;
+            font-size: 16px;
+            background: rgba(0,0,0,0.45);
+            padding: 8px 12px;
+            border-radius: 18px;
+        }
+
+        .brand-carousel-dots {
+            position: absolute;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .brand-carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            border: 1px solid rgba(255,255,255,0.7);
+            cursor: pointer;
+        }
+
+        .brand-carousel-dot.active {
+            background: white;
+        }
+
+        /*WHO WE ARE*/
+
+        .about {
+            background: #f6f7f8;
+        }
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 60px;
+
+            justify-items: center;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 20000px;
+            height: 600px;
+            margin: 0 auto;
+            border-radius: 25px;
+            justify-self: center;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.1),
+                    rgba(0,0,0,0.1)
+                ),
+                url("whoweare.png");
+
+            background-size: cover;
+            background-position: center;
+
+            transition: transform 0.8s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+
+        /*STATS*/
+
+        .stats {
+            background: #087f8c;
+
+            color: white;
+
+            padding: 80px 7%;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 30px;
+
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 65px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            opacity: 0.8;
+        }
+
+        /* WHAT WE DO */
+
+        .services-grid {
+            margin-top: 70px;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .service-card {
+            min-height: 420px;
+
+            padding: 45px 35px;
+
+            border-radius: 25px;
+
+            background: #f4f5f6;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-end;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.5s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+
+            background: #087f8c;
+
+            color: white;
+        }
+
+        .service-icon {
+            position: absolute;
+
+            top: 35px;
+            left: 35px;
+
+            font-size: 55px;
+        }
+
+        .service-card h3 {
+            font-size: 32px;
+
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            line-height: 1.6;
+
+            color: #777;
+
+            transition: 0.3s ease;
+        }
+
+        .service-card:hover p {
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* REACH */
+
+        .reach {
+            background: #111;
+
+            color: white;
+        }
+
+        .reach-grid {
+            display: grid;
+
+            grid-template-columns: 1.2fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+        }
+
+        .map-box {
+            width: min(var(--map-width, 100%), 620px);
+            min-height: var(--map-height, 700px);
+            height: var(--map-height, 700px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    rgba(8,127,140,0.15),
+                    rgba(8,127,140,0.15)
+                );
+        }
+
+        .map-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("North.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: block;
+        }
+
+        .region-list {
+            margin-top: 45px;
+        }
+
+        .region {
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 22px 0;
+
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+
+            font-size: 19px;
+        }
+
+        .region-number {
+            color: #43c2cd;
+
+            font-weight: 700;
+        }
+
+        .big-number {
+            font-size: 100px;
+
+            font-weight: 700;
+
+            color: #43c2cd;
+
+            line-height: 1;
+        }
+
+        /* COMMUNITY*/
+
+        .community {
+            background: #f5f5f5;
+        }
+
+        .community-grid {
+            margin-top: 70px;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            gap: 25px;
+        }
+
+        .community-card {
+            height: 500px;
+            width: 100%;
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            transition: 0.5s ease;
+        }
+
+        .community-card--feature {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: var(--card-width, min(70%, 620px));
+            height: var(--card-height, 420px);
+        }
+
+        .carousel-track {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .carousel-track img {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.75);
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .carousel-dot.active {
+            background: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .community-card:hover {
+            transform: scale(1.015);
+        }
+
+        .community-card::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    transparent 35%,
+                    rgba(0,0,0,0.8)
+                );
+        }
+
+        .community-content {
+            position: relative;
+
+            z-index: 2;
+
+            color: white;
+
+            padding: 40px;
+        }
+
+        .community-content h3 {
+            font-size: 35px;
+
+            margin-bottom: 10px;
+        }
+
+        /*CTA */
+
+        .cta {
+            min-height: 550px;
+
+            display: flex;
+
+            align-items: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(8,127,140,0.92),
+                    rgba(8,127,140,0.92)
+                ),
+                url("images/truck.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .cta-content {
+            max-width: 900px;
+
+            margin: auto;
+        }
+
+        .cta h2 {
+            font-size: clamp(45px, 6vw, 80px);
+
+            line-height: 1;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 25px;
+        }
+
+        .cta p {
+            font-size: 20px;
+
+            line-height: 1.6;
+
+            opacity: 0.9;
+
+            margin-bottom: 35px;
+        }
+
+        .cta-button {
+            display: inline-block;
+
+            padding: 16px 32px;
+
+            border-radius: 30px;
+
+            background: white;
+
+            color: #087f8c;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            transition: 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .whatsapp-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            min-width: 220px;
+            justify-content: center;
+        }
+
+        .whatsapp-icon {
+            width: 26px;
+            height: 26px;
+            display: inline-block;
+            object-fit: contain;
+        }
+
+        /* FOOTER*/
+
+        footer {
+            background: #111;
+
+            color: white;
+
+            padding: 60px 7%;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+        .footer-text {
+            color: #888;
+
+            font-size: 14px;
+        }
+
+        /* SCROLL ANIMATIONS*/
+
+        .reveal {
+            opacity: 0;
+
+            transform: translateY(60px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+
+            transform: translateX(-70px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+
+            transform: translateX(70px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+
+            transform: translateX(0);
+        }
+
+        /* ANIMATIONS*/
+
+        @keyframes heroFade {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes scrollMove {
+
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+
+        }
+
+        /* RESPONSIVE*/
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+
+                top: 75px;
+                left: 0;
+
+                width: 100%;
+
+                background: white;
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                padding: 25px 7%;
+
+                gap: 20px;
+
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .about-grid,
+            .reach-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 400px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 90px 6%;
+            }
+
+            .hero {
+                min-height: 650px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-number {
+                font-size: 45px;
+            }
+
+            .big-number {
+                font-size: 70px;
+            }
+
+            .community-card {
+                height: 400px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+
+                gap: 20px;
+
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!--NAVIGATION-->
+
+    <nav id="navbar">
+
+        <a href="#home" class="logo">
+
+
+            <img src="logo.jpg" alt="Capital Pointe Imports">
+
+            <div class="logo-text">
+                CAPITAL POINTE<br>
+                IMPORTS LTD.
+            </div>
+
+        </a>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">Who We Are</a>
+
+            <a href="#services">What We Do</a>
+
+            <a href="#reach">Our Reach</a>
+
+            <a href="#community">Community</a>
+
+            <a href="#brands">Our Brands</a>
+
+            <a href="#contact" class="contact-btn">
+                Contact
+            </a>
+
+        </div>
+
+        <button class="menu-button" id="menuButton">
+            ☰
+        </button>
+
+    </nav>
+
+
+    <!--HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                Capital Pointe Imports Ltd.
+            </div>
+
+            <h1>
+                Connecting<br>
+                Global Brands<br>
+                with Belize.
+            </h1>
+
+            <p>
+                A trusted national distributor specializing
+                in imported goods, nationwide reach, strong
+                retail relationships and local market development.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="hero-button primary-button">
+                    Discover Who We Are
+                </a>
+
+                <a href="#contact" class="hero-button secondary-button">
+                    Work With Us
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator">
+
+            Scroll
+
+            <div class="scroll-line"></div>
+
+        </div>
+
+    </section>
+
+
+    <!--WHO WE ARE-->
+
+    <section class="about" id="about">
+
+        <div class="section-container">
+
+            <div class="about-grid">
+
+                <div class="about-image reveal-left"></div>
+
+                <div class="reveal-right">
+
+                    <div class="section-label">
+                        Who We Are
+                    </div>
+
+                    <h2 class="section-title">
+                        Built on trust.
+                        Driven by access.
+                    </h2>
+
+                    <p class="section-description">
+
+                        Since 2020, Capital Pointe Imports Ltd.
+                        has grown into a reliable national distributor
+                        specializing in imported goods.
+
+                        <br><br>
+
+                        We connect products with retailers and
+                        consumers throughout Belize while combining
+                        distribution, logistics, marketing and
+                        community involvement.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--STATS-->
+
+    <section class="stats">
+
+        <div class="stats-grid">
+
+            <div class="reveal">
+
+                <div class="stat-number" data-target="2020">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Established
+                </div>
+
+            </div>
+
+            <div class="reveal">
+
+                <div class="stat-number" data-target="87">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Stores Nationwide
+                </div>
+
+            </div>
+
+            <div class="reveal">
+
+                <div class="stat-number" data-target="6">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Distribution Trucks
+                </div>
+
+            </div>
+
+            <div class="reveal">
+
+                <div class="stat-number" data-target="12">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Team Members
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--WHAT WE DO-->
+
+    <section id="services">
+
+        <div class="section-container">
+
+            <div class="reveal">
+
+                <div class="section-label">
+                    What We Do
+                </div>
+
+                <h2 class="section-title">
+                    More than<br>
+                    distribution.
+                </h2>
+
+                <p class="section-description">
+                    We help brands reach Belize through
+                    distribution, logistics and local marketing.
+                </p>
+
+            </div>
+
+
+            <div class="services-grid">
+
+                <div class="service-card reveal">
+
+                    <div class="service-icon">
+                        📦
+                    </div>
+
+                    <h3>
+                        Distribution
+                    </h3>
+
+                    <p>
+                        Connecting imported products with
+                        retailers throughout Belize.
+                    </p>
+
+                </div>
+
+
+                <div class="service-card reveal">
+
+                    <div class="service-icon">
+                        🚚
+                    </div>
+
+                    <h3>
+                        Logistics
+                    </h3>
+
+                    <p>
+                        Providing reliable access through
+                        warehousing and a dedicated delivery fleet.
+                    </p>
+
+                </div>
+
+
+                <div class="service-card reveal">
+
+                    <div class="service-icon">
+                        📣
+                    </div>
+
+                    <h3>
+                        Marketing
+                    </h3>
+
+                    <p>
+                        Generating local demand through
+                        engaging advertising and campaigns.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--OUR REACH-->
+
+    <section class="reach" id="reach">
+
+        <div class="section-container">
+
+            <div class="reach-grid">
+
+                <div class="map-box reveal-left" style="--map-width: 95%; --map-height: 720px;">
+                </div>
+
+
+                <div class="reveal-right">
+
+                    <div class="section-label">
+                        Our Reach
+                    </div>
+
+                    <h2 class="section-title">
+                        Nationwide.
+                    </h2>
+
+                    <p class="section-description"
+                       style="color:#aaa;">
+
+                        Our distribution network reaches
+                        retailers across Belize.
+
+                    </p>
+
+
+                    <div class="region-list">
+
+                        <div class="region">
+
+                            <span>
+                                North
+                            </span>
+
+                            <span class="region-number">
+                                31 Stores
+                            </span>
+
+                        </div>
+
+                        <div class="region">
+
+                            <span>
+                                West
+                            </span>
+
+                            <span class="region-number">
+                                26 Stores
+                            </span>
+
+                        </div>
+
+                        <div class="region">
+
+                            <span>
+                                Central
+                            </span>
+
+                            <span class="region-number">
+                                19 Stores
+                            </span>
+
+                        </div>
+
+                        <div class="region">
+
+                            <span>
+                                South
+                            </span>
+
+                            <span class="region-number">
+                                11 Stores
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div style="margin-top:50px;">
+
+                        <div class="big-number">
+                            87
+                        </div>
+
+                        <div style="font-size:18px; color:#aaa;">
+                            STORES COUNTRYWIDE
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--COMMUNITY -->
+<section class="community" id="community">
+
+    <div class="section-container">
+
+        <div class="reveal">
+
+            <div class="section-label">
+                Community Give Back
+            </div>
+
+            <h2 class="section-title">
+                Business with<br>
+                a purpose.
+            </h2>
+
+            <p class="section-description">
+                Our commitment extends beyond business.
+                We support communities through educational
+                grants and relief efforts.
+            </p>
+
+        </div>
+
+
+        <div class="community-grid">
+
+            <!-- CAROUSEL 1 -->
+            <div id="community-card-1" class="community-card reveal">
+
+                <div class="carousel-track"></div>
+                <div class="carousel-dots"></div>
+
+                <div class="community-content">
+
+                    <h3>
+                        Educational Grants
+                    </h3>
+
+                    <p>
+                        2023
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CAROUSEL 2 -->
+            <div id="community-card-2" class="community-card reveal">
+
+                <div class="carousel-track"></div>
+                <div class="carousel-dots"></div>
+
+                <div class="community-content">
+
+                    <h3>
+                        Educational Grants
+                    </h3>
+
+                    <p>
+                        2024
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CAROUSEL 3 -->
+            <div id="community-card-3" class="community-card community-card--feature reveal"
+                style="--card-width: min(70%, 620px); --card-height: 750px;">
+
+                <div class="carousel-track"></div>
+                <div class="carousel-dots"></div>
+
+                <div class="community-content">
+
+                    <h3>
+                        Flood Relief
+                    </h3>
+
+                    <p>
+                        2024
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    
+
+    <!-- BRANDS-->
+
+    <section id="brands">
+
+        <div class="section-container">
+
+            <div class="brands-grid">
+
+                <div class="reveal">
+
+                    <div class="section-label">
+                        Our Brands
+                    </div>
+
+                    <h2 class="section-title">
+                        Bringing brands<br>
+                        to Belize.
+                    </h2>
+
+                    <p class="section-description">
+
+                        We work to build strong brands in the
+                        Belizean market through distribution,
+                        retail relationships and local marketing.
+
+                    </p>
+
+                </div>
+
+                <div class="brands-carousel reveal">
+
+                    <div class="brand-carousel-track">
+
+                        <div class="brand-slide">
+                            <img src="littlehugs.png" alt="Brand 1">
+                        </div>
+
+                        <div class="brand-slide">
+                            <img src="brand2.png" alt="Brand 2">
+                        </div>
+
+                        <div class="brand-slide">
+                            <img src="brand3.jpg" alt="Brand 3">
+                        </div>
+                        <div class="brand-slide">
+                            <img src="brand4.png" alt="Brand 4">
+                        </div>
+                        <div class="brand-slide">
+                            <img src="brand5.png" alt="Brand 5">
+                        </div>
+
+                        <div class="brand-slide">
+                            <img src="brand6.png" alt="Brand 6">
+                        </div>
+
+                        <div class="brand-slide">
+                            <img src="brand7.png" alt="Brand 7">
+                        </div>
+                        <div class="brand-slide">
+                            <img src="brand8.png" alt="Brand 8">
+                        </div>
+                        <div class="brand-slide">
+                            <img src="brand9.jpg" alt="Brand 9">
+                        </div>
+
+                        <div class="brand-slide">
+                            <img src="brand10.jpg" alt="Brand 10">
+                        </div>
+
+                        <div class="brand-slide">
+                            <img src="brand11.jpg" alt="Brand 11">
+                        </div>
+                        <div class="brand-slide">
+                            <img src="brand12.jpg" alt="Brand 12">
+                        </div>
+                    </div>
+
+                    <div class="brand-carousel-dots"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--CONTACT CTA-->
+
+    <section class="cta" id="contact">
+
+        <div class="cta-content reveal">
+
+            <h2>
+                Let's build<br>
+                something together.
+            </h2>
+
+            <p>
+                Interested in partnering with Capital Pointe
+                Imports or bringing your brand to Belize?
+            </p>
+
+            <div class="cta-actions">
+                <a href="https://www.facebook.com/CapitalPointeImports" target="_blank" rel="noopener noreferrer" class="cta-button">
+                    Facebook
+                </a>
+
+            <a href="https://wa.me/5016158411"
+                class="whatsapp-box"
+                aria-label="WhatsApp contact"
+                target="_blank">
+
+                <img src="whatsapplogo.png"
+                alt="WhatsApp"
+                class="whatsapp-icon">
+
+    <span>+501 615-8411</span>
+
+</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--FOOTER-->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+                CAPITAL POINTE IMPORTS LTD.
+            </div>
+
+            <div class="footer-text">
+                © 2026 Capital Pointe Imports Ltd.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!--JAVASCRIPT-->
+
+    <script>
+
+        /*NAVBAR SHRINK */
+
+        const navbar = document.getElementById("navbar");
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 50) {
+
+                navbar.classList.add("scrolled");
+
+            } else {
+
+                navbar.classList.remove("scrolled");
+
+            }
+
+        });
+
+
+        /*MOBILE MENU*/
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", () => {
+
+            navLinks.classList.toggle("active");
+
+        });
+
+
+        /* Close mobile menu*/
+
+        document.querySelectorAll(".nav-links a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    navLinks.classList.remove("active");
+
+                });
+
+            });
+
+
+        /* SCROLL REVEAL */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".reveal, .reveal-left, .reveal-right"
+            );
+
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("active");
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.15
+                }
+
+            );
+
+
+        revealElements.forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+
+        const counters =
+            document.querySelectorAll(".stat-number");
+
+        let countersStarted = false;
+
+
+        function animateCounters() {
+
+            if (countersStarted) return;
+
+            countersStarted = true;
+
+            counters.forEach(counter => {
+
+                const target =
+                    parseInt(counter.dataset.target);
+
+                let current = 0;
+
+                const increment =
+                    Math.max(1, Math.ceil(target / 80));
+
+
+                const updateCounter = () => {
+
+                    current += increment;
+
+                    if (current >= target) {
+
+                        counter.innerText = target;
+
+                        return;
+
+                    }
+
+                    counter.innerText = current;
+
+                    requestAnimationFrame(updateCounter);
+
+                };
+
+
+                updateCounter();
+
+            });
+
+        }
+
+
+        const statsSection =
+            document.querySelector(".stats");
+
+
+        const statsObserver =
+            new IntersectionObserver(
+                entries => {
+
+                    if (entries[0].isIntersecting) {
+
+                        animateCounters();
+
+                    }
+
+                },
+
+                {
+                    threshold: 0.3
+                }
+
+            );
+
+
+        statsObserver.observe(statsSection);
+
+/*COMMUNITY CAROUSELS*/
+
+const carousels = [
+    {
+        id: "community-card-1",
+        images: [
+            "eg20231.png",
+            "eg20232.png",
+            "eg20233.png",
+            "eg20234.png"
+        ]
+    },
+
+    {
+        id: "community-card-2",
+        images: [
+            "eg20241.png",
+            "eg20242.png",
+            "eg20243.png",
+            "eg20244.png"
+        ]
+    },
+
+    {
+        id: "community-card-3",
+        images: [
+            "fr20241.png",
+            "fr20242.png",
+            "fr20243.png",
+            "fr20244.png"
+        ]
+    },
+
+];
+
+
+carousels.forEach(carousel => {
+
+    const element = document.getElementById(carousel.id);
+
+    if (!element) {
+        console.log("Carousel not found:", carousel.id);
+        return;
+    }
+
+    const track = element.querySelector('.carousel-track');
+
+    if (!track) {
+        console.log("Carousel track not found:", carousel.id);
+        return;
+    }
+
+    const dotsContainer = element.querySelector('.carousel-dots');
+    const dots = [];
+
+    carousel.images.forEach((imageName, index) => {
+        const img = document.createElement('img');
+        img.src = imageName;
+        img.alt = "";
+        track.appendChild(img);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.dataset.index = index;
+        dot.addEventListener('click', () => {
+            currentImage = index;
+            updateCarousel();
+        });
+        dotsContainer.appendChild(dot);
+        dots.push(dot);
+    });
+
+    let currentImage = 0;
+
+    const updateCarousel = () => {
+        track.style.transform = `translateX(-${currentImage * 100}%)`;
+        dots.forEach((dot, dotIndex) => {
+            dot.classList.toggle('active', dotIndex === currentImage);
+        });
+    };
+
+    updateCarousel();
+
+    setInterval(() => {
+
+        currentImage++;
+
+        if (currentImage >= carousel.images.length) {
+            currentImage = 0;
+        }
+
+        updateCarousel();
+
+    }, 3000);
+
+});
+
+const brandCarousel = document.querySelector('.brands-carousel');
+
+if (brandCarousel) {
+    const track = brandCarousel.querySelector('.brand-carousel-track');
+    const dotsContainer = brandCarousel.querySelector('.brand-carousel-dots');
+    const slides = Array.from(track.querySelectorAll('.brand-slide'));
+    const dots = [];
+    let currentBrand = 0;
+
+    slides.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'brand-carousel-dot';
+        dot.addEventListener('click', () => {
+            currentBrand = index;
+            updateBrandCarousel();
+        });
+        dotsContainer.appendChild(dot);
+        dots.push(dot);
+    });
+
+    const updateBrandCarousel = () => {
+        track.style.transform = `translateX(-${currentBrand * 100}%)`;
+        dots.forEach((dot, dotIndex) => {
+            dot.classList.toggle('active', dotIndex === currentBrand);
+        });
+    };
+
+    updateBrandCarousel();
+
+    setInterval(() => {
+        currentBrand = (currentBrand + 1) % slides.length;
+        updateBrandCarousel();
+    }, 3500);
+}
+    </script>
+
+</body>
+</html>
