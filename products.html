@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products | Novanta Worldwide LLC</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1a1a1a;
+            background-color: white;
+            line-height: 1.6;
+        }
+
+        
+
+        .navbar {
+            background-color: #ffffff;
+            width: 100%;
+            height: 125px;
+            padding: 0 6%;
+            --logo-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            top: 10px;
+            right: 100px;
+            background-color: white;
+            padding: 5px 5px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            order: 3;
+            z-index: 2;
+        }
+
+        .logo img {
+            height: var(--logo-height);
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            order: 1;
+        }
+
+        .nav-links a {
+            color: #062B5C;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #c9d9ed;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background-color: #062B5C;
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-button {
+            display: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            order: 2;
+            transition: transform 0.25s ease;
+        }
+
+        .menu-button:hover {
+            transform: scale(1.08);
+        }
+
+
+        
+
+        .page-banner {
+            background-color: #062B5C;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .page-banner h1 {
+            font-size: 46px;
+            margin-bottom: 12px;
+        }
+
+        .page-banner p {
+            color: #dce6f2;
+            font-size: 19px;
+        }
+
+
+        
+
+        .products-intro {
+            max-width: 900px;
+            margin: auto;
+            padding: 70px 30px 50px;
+            text-align: center;
+        }
+
+        .products-intro h2 {
+            color: #062B5C;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .products-intro p {
+            color: #555;
+            font-size: 17px;
+        }
+
+        
+
+        .catalog-section {
+    text-align: center;
+}
+
+.catalog-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+
+
+        
+
+        .product-section {
+            padding: 60px 7%;
+        }
+
+        .product-section:nth-child(even) {
+            background-color: #f4f7fa;
+        }
+
+        .product-container {
+            max-width: 1150px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-carousel {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+            background-color: #dce3ea;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background-color: rgba(6, 43, 92, 0.82);
+            color: white;
+            font-size: 25px;
+            line-height: 1;
+            cursor: pointer;
+            transform: translateY(-50%);
+            z-index: 2;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .carousel-arrow:hover {
+            background-color: #062B5C;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .carousel-arrow.previous {
+            left: 12px;
+        }
+
+        .carousel-arrow.next {
+            right: 12px;
+        }
+
+        .carousel-timer {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.45);
+            z-index: 2;
+        }
+
+        .carousel-timer::after {
+            content: "";
+            display: block;
+            width: 0;
+            height: 100%;
+            background-color: #C9A227;
+        }
+
+        .product-carousel.is-playing .carousel-timer::after {
+            width: 100%;
+            transition: width 3s linear;
+        }
+
+        .product-info h2 {
+            color: #062B5C;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .product-info > p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .product-info h3 {
+            color: #062B5C;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .product-list {
+            list-style: none;
+        }
+
+        .product-list li {
+            position: relative;
+            padding-left: 23px;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .product-list li::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            color: #062B5C;
+            font-weight: bold;
+        }
+
+
+        
+
+        .availability {
+            max-width: 900px;
+            margin: 20px auto 70px;
+            padding: 25px 30px;
+
+            background-color: #f4f7fa;
+            border-left: 4px solid #062B5C;
+
+            color: #555;
+        }
+
+        .availability strong {
+            color: #062B5C;
+        }
+
+
+        
+
+        .cta {
+            background-color: #062B5C;
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .cta h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #dce6f2;
+            font-size: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: #062B5C;
+            padding: 14px 27px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: #e8edf3;
+        }
+
+
+        
+
+        footer {
+            background-color: #041d3f;
+            color: white;
+            padding: 40px 7%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            color: #cbd7e5;
+            margin-bottom: 7px;
+        }
+
+        .footer-section a {
+            color: #cbd7e5;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #345174;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            color: #aebed1;
+            font-size: 14px;
+        }
+
+
+        
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                width: 100%;
+                padding: 0 20px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+                top: 75px;
+                left: 0;
+
+                width: 100%;
+
+                background-color: #062B5C;
+
+                flex-direction: column;
+                gap: 0;
+
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                border-top: 1px solid #345174;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 18px 25px;
+            }
+
+            .page-banner h1 {
+                font-size: 36px;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .product-image {
+                height: 280px;
+            }
+
+            .product-info h2 {
+                font-size: 28px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    
+
+
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+    background: #062B5C;
+    z-index: 9999;
+    pointer-events: none;
+    animation: pageEnter 0.5s ease forwards;
+}
+
+@keyframes pageEnter {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.page-transition.exit {
+    animation: pageExit 0.4s ease forwards;
+}
+
+@keyframes pageExit {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+.hero-content,
+.page-banner > * {
+    animation: heroFadeUp 0.9s ease-out both;
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.product-card,
+.service-card,
+.mission-card,
+.value-card,
+.contact-details,
+.contact-form {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover,
+.service-card:hover,
+.mission-card:hover,
+.value-card:hover,
+.contact-details:hover,
+.contact-form:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+.product-card img,
+.product-image {
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover img,
+.product-image:hover {
+    transform: scale(1.03);
+}
+
+
+.btn,
+.submit-button {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn:hover,
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #062B5C;
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+@media (max-width: 768px) {
+    .nav-links {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-links:not(.active) {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="page-transition"></div>
+
+    
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Novanta Worldwide LLC">
+        </a>
+
+        <div
+            class="menu-button"
+            id="menuButton"
+            aria-label="Open navigation menu"
+            role="button"
+            tabindex="0"
+        >
+            â˜°
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="about.html">About Us</a>
+            </li>
+
+            <li>
+                <a href="products.html" class="active">Products</a>
+            </li>
+
+            <li>
+                <a href="services.html">Services</a>
+            </li>
+
+            <li>
+                <a href="contact.html">Contact Us</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    
+
+    <section class="page-banner">
+
+        <h1>Our Products</h1>
+
+        <p>
+            Wholesale products and equipment sourced for businesses
+            across international markets.
+        </p>
+
+    </section>
+
+
+    
+
+    <section class="products-intro reveal">
+
+        <h2>
+            Product Categories
+        </h2>
+
+        <p>
+            Novanta Worldwide LLC sources and distributes a diverse
+            range of products for commercial customers, retailers,
+            distributors, contractors and other businesses.
+        </p>
+
+    </section>
+
+    <section class="catalog-section">
+    <h2>View Our Product Catalog</h2>
+
+    <p>
+        Browse our product catalog to explore our available products
+        and sourcing options.
+    </p>
+
+    <div class="catalog-buttons">
+        <a href="catalog/catalog-english.pdf" target="_blank" class="btn">
+            English Catalog
+        </a>
+
+        <a href="catalog/catalog-spanish.pdf" target="_blank" class="btn">
+            Catalogo en Español
+        </a>
+    </div>
+</section>
+
+    
+
+    <section class="product-section reveal">
+
+        <div class="product-container">
+
+            <img
+                src="images/appliances.jpg"
+                alt="Household Appliances"
+                class="product-image"
+            >
+
+            <div class="product-info">
+
+                <h2>
+                    Household Appliances
+                </h2>
+
+                <p>
+                    We source and distribute household appliances
+                    for residential and commercial customers.
+                </p>
+
+                <h3>
+                    Product Categories
+                </h3>
+
+                <ul class="product-list">
+
+                    <li>Refrigerators and freezers</li>
+
+                    <li>Washing machines and dryers</li>
+
+                    <li>Stoves and ovens</li>
+
+                    <li>Microwaves</li>
+
+                    <li>Air conditioning units</li>
+
+                    <li>Small kitchen appliances</li>
+
+                    <li>Other household electrical appliances</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+
+    <section class="product-section reveal">
+
+        <div class="product-container">
+
+            <div class="product-info">
+
+                <h2>
+                    Machinery & Equipment
+                </h2>
+
+                <p>
+                    We specialize in sourcing machinery and equipment
+                    for commercial, industrial and construction-related
+                    applications.
+                </p>
+
+                <h3>
+                    Our Sourcing Capabilities
+                </h3>
+
+                <ul class="product-list">
+
+                    <li>Construction machinery</li>
+
+                    <li>Heavy equipment</li>
+
+                    <li>Industrial equipment</li>
+
+                    <li>Commercial machinery</li>
+
+                    <li>Used machinery and equipment</li>
+
+                    
+
+                </ul>
+
+            </div>
+
+            <div class="product-carousel" data-carousel="machinery">
+                <img src="images/machinery/machinery (1).jpeg" alt="Machinery and Equipment" class="carousel-slide active">
+                <button class="carousel-arrow previous" type="button" aria-label="Previous machinery image">&#8249;</button>
+                <button class="carousel-arrow next" type="button" aria-label="Next machinery image">&#8250;</button>
+                <div class="carousel-timer" aria-hidden="true"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+
+    <section class="product-section reveal">
+
+        <div class="product-container">
+
+            <div class="product-carousel" data-carousel="hardware">
+                <img src="images/hardware/hardware (1).jpeg" alt="Hardware and Tools" class="carousel-slide active">
+                <button class="carousel-arrow previous" type="button" aria-label="Previous hardware image">&#8249;</button>
+                <button class="carousel-arrow next" type="button" aria-label="Next hardware image">&#8250;</button>
+                <div class="carousel-timer" aria-hidden="true"></div>
+            </div>
+
+            <div class="product-info">
+
+                <h2>
+                    Hardware & Tools
+                </h2>
+
+                <p>
+                    We supply a variety of hardware products and tools
+                    for businesses, contractors and retailers.
+                </p>
+
+                <h3>
+                    Product Categories
+                </h3>
+
+                <ul class="product-list">
+
+                    <li>Hand tools</li>
+
+                    <li>Power tools</li>
+
+                    <li>Building hardware</li>
+
+                    <li>Construction supplies</li>
+
+                    <li>General maintenance equipment</li>
+
+                    <li>Other hardware merchandise</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+
+    <section class="product-section reveal">
+
+        <div class="product-container">
+
+            <div class="product-info">
+
+                <h2>
+                    General Merchandise
+                </h2>
+
+                <p>
+                    We source a diverse range of general merchandise
+                    for wholesale customers.
+                </p>
+
+                <h3>
+                    Product Categories
+                </h3>
+
+                <ul class="product-list">
+
+                    <li>Kitchenware</li>
+
+                    <li>Household goods</li>
+
+                    <li>Cups, plates and tableware</li>
+
+                    <li>Toys and accessories</li>
+
+                    <li>Stationery</li>
+
+                    <li>Clocks</li>
+
+                    <li>Other general merchandise</li>
+
+                </ul>
+
+            </div>
+
+            <div class="product-carousel" data-carousel="merchandise">
+                <img src="images/merchandise/merchandise (1).jpeg" alt="General Merchandise" class="carousel-slide active">
+                <button class="carousel-arrow previous" type="button" aria-label="Previous merchandise image">&#8249;</button>
+                <button class="carousel-arrow next" type="button" aria-label="Next merchandise image">&#8250;</button>
+                <div class="carousel-timer" aria-hidden="true"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+
+    <div class="availability reveal">
+
+        <strong>Product Availability:</strong>
+
+        Equipment and product availability varies depending on
+        current sourcing and inventory. Contact Novanta Worldwide LLC
+        to inquire about specific products, quantities and sourcing
+        requirements.
+
+    </div>
+
+
+    
+
+    <section class="cta reveal">
+
+        <h2>
+            Looking for a Specific Product?
+        </h2>
+
+        <p>
+            Tell us what your business needs. Our team can help
+            identify sourcing options and provide information about
+            available products and equipment.
+        </p>
+
+        <a href="contact.html" class="btn">
+            Request a Quote
+        </a>
+
+    </section>
+
+
+    
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-section">
+
+                <h3>
+                    Novanta Worldwide LLC
+                </h3>
+
+                <p>
+                    Your Global Partner in Wholesale,
+                    Import & Export.
+                </p>
+
+            </div>
+
+
+            <div class="footer-section">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <p>
+                    <a href="index.html">Home</a>
+                </p>
+
+                <p>
+                    <a href="about.html">About Us</a>
+                </p>
+
+                <p>
+                    <a href="products.html">Products</a>
+                </p>
+
+                <p>
+                    <a href="services.html">Services</a>
+                </p>
+
+                <p>
+                    <a href="contact.html">Contact Us</a>
+                </p>
+
+            </div>
+
+
+            <div class="footer-section">
+
+                <h3>
+                    Contact
+                </h3>
+
+                <p>
+                    <a href="tel:+15125846146">
+                        +1 (512) 584-6146
+                    </a>
+                </p>
+
+                <p>
+                    <a href="mailto:Yaneliswaight86@gmail.com">
+                        Yaneliswaight86@gmail.com
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 Novanta Worldwide LLC.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    
+
+    <script>
+
+        function toggleMenu() {
+
+            const navLinks =
+                document.getElementById("navLinks");
+
+            navLinks.classList.toggle("active");
+
+        }
+
+        const menuButton = document.getElementById("menuButton");
+
+        menuButton.addEventListener("click", toggleMenu);
+
+        menuButton.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggleMenu();
+            }
+        });
+
+    </script>
+
+
+<script>
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+    } else {
+        revealElements.forEach(element => {
+            element.classList.add("visible");
+        });
+    }
+
+    const carouselImageSets = {
+        machinery: [
+            "images/machinery/machinery (1).jpeg",
+            "images/machinery/machinery (2).jpeg",
+            "images/machinery/machinery (3).jpeg",
+            "images/machinery/machinery (4).jpeg",
+            "images/machinery/machinery (5).jpeg",
+            "images/machinery/machinery (6).jpeg",
+            "images/machinery/machinery (7).jpeg",
+            "images/machinery/machinery (8).jpeg",
+            "images/machinery/machinery (9).jpeg",
+            "images/machinery/machinery (10).jpeg",
+            "images/machinery/machinery (11).jpeg",
+            "images/machinery/machinery (12).jpeg",
+            "images/machinery/machinery (13).jpeg",
+            "images/machinery/machinery (14).jpeg",
+            "images/machinery/machinery (15).jpeg",
+            "images/machinery/machinery (16).jpeg"
+        ],
+        hardware: [
+            "images/hardware/hardware (1).jpeg",
+            "images/hardware/hardware (2).jpeg",
+            "images/hardware/hardware (3).jpeg",
+            "images/hardware/hardware (4).jpeg",
+            "images/hardware/hardware (5).jpeg",
+            "images/hardware/hardware (6).jpeg",
+            "images/hardware/hardware (7).jpeg",
+            "images/hardware/hardware (8).jpeg",
+            "images/hardware/hardware (9).jpeg",
+            "images/hardware/hardware (10).jpeg",
+            "images/hardware/hardware (11).jpeg",
+            "images/hardware/hardware (12).jpeg"
+        ],
+        merchandise: [
+            "images/merchandise/merchandise (1).jpeg",
+            "images/merchandise/merchandise (2).jpeg",
+            "images/merchandise/merchandise (3).jpeg",
+            "images/merchandise/merchandise (4).jpeg",
+            "images/merchandise/merchandise (5).jpeg",
+            "images/merchandise/merchandise (6).jpeg",
+            "images/merchandise/merchandise (7).jpeg",
+            "images/merchandise/merchandise (8).jpeg"
+        ]
+    };
+
+    document.querySelectorAll("[data-carousel]").forEach(carousel => {
+        const imagePaths = carouselImageSets[carousel.dataset.carousel] || [];
+        const firstSlide = carousel.querySelector(".carousel-slide");
+
+        imagePaths.slice(1).forEach(imagePath => {
+            const slide = firstSlide.cloneNode(false);
+            slide.src = imagePath;
+            slide.classList.remove("active");
+            carousel.insertBefore(slide, carousel.querySelector(".carousel-arrow.previous"));
+        });
+
+        const slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
+        const previousButton = carousel.querySelector(".carousel-arrow.previous");
+        const nextButton = carousel.querySelector(".carousel-arrow.next");
+        let currentSlide = 0;
+
+        function showSlide(nextSlide) {
+            currentSlide = (nextSlide + slides.length) % slides.length;
+
+            slides.forEach((slide, index) => {
+                slide.classList.toggle("active", index === currentSlide);
+            });
+
+            carousel.classList.remove("is-playing");
+            void carousel.offsetWidth;
+            carousel.classList.add("is-playing");
+        }
+
+        previousButton.addEventListener("click", function () {
+            showSlide(currentSlide - 1);
+        });
+
+        nextButton.addEventListener("click", function () {
+            showSlide(currentSlide + 1);
+        });
+
+        showSlide(currentSlide);
+        setInterval(function () {
+            showSlide(currentSlide + 1);
+        }, 3000);
+    });
+
+    document.querySelectorAll('a[href$=".html"]').forEach(link => {
+        link.addEventListener("click", function(event) {
+            const href = this.getAttribute("href");
+
+            if (!href || href.startsWith("#")) return;
+
+            event.preventDefault();
+
+            const transition = document.querySelector(".page-transition");
+
+            if (transition) {
+                transition.classList.add("exit");
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 400);
+            } else {
+                window.location.href = href;
+            }
+        });
+    });
+
+    function toggleMenu() {
+        const navLinks = document.getElementById("navLinks");
+        navLinks.classList.toggle("active");
+    }
+</script>
+
+
+</body>
+
+</html>
+```
+
